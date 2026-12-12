@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gridgpu</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <strong class="brand">gridgpu</strong>
+      <span id="title" class="title"></span>
+    </header>
+
+    <section id="diff-panel" class="panel" hidden>
+      <div class="counts">
+        <button type="button" class="chip" data-status="all">all differences <b id="count-all">-</b></button>
+        <button type="button" class="chip added" data-status="added">added <b id="count-added">-</b></button>
+        <button type="button" class="chip removed" data-status="removed">removed <b id="count-removed">-</b></button>
+        <button type="button" class="chip changed" data-status="changed">changed <b id="count-changed">-</b></button>
+        <span class="chip plain">unchanged <b id="count-unchanged">-</b></span>
+        <span id="diff-time" class="muted"></span>
+      </div>
+      <div id="schema" class="schema"></div>
+      <div id="column-changes" class="column-changes"></div>
+      <div id="duplicates" class="error" hidden></div>
+    </section>
+
+    <section id="view-panel" class="panel" hidden>
+      <form id="filter" class="filter" autocomplete="off">
+        <label for="where">WHERE</label>
+        <input id="where" name="where" spellcheck="false" placeholder="e.g. amount > 100 AND region = 'EU'" />
+        <button type="submit">Apply</button>
+        <button type="button" id="clear">Clear</button>
+        <button type="button" id="stats-toggle">Column stats</button>
+      </form>
+      <div id="stats" class="stats" hidden></div>
+    </section>
+
+    <div id="error" class="error" hidden></div>
+    <main id="grid" class="grid"></main>
+
+    <footer class="bottom">
+      <span id="rows" class="muted"></span>
+      <span id="perf" class="muted"></span>
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

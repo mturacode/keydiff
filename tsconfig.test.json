@@ -7,5 +7,5 @@
     "allowJs": true,
     "checkJs": true
   },
-  "include": ["src/**/*.ts", "test/**/*.ts", "web/**/*.js", "e2e/**/*.mjs", "vitest.config.ts", "vitest.scale.config.ts"]
+  "include": ["src/**/*.ts", "test/**/*.ts", "web/**/*.js", "e2e/**/*.mjs", "scripts/**/*.mjs", "vitest.config.ts", "vitest.scale.config.ts"]
 }
