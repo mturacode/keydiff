@@ -41,7 +41,7 @@ export class Engine {
   ) {}
 
   static async create(options: EngineOptions = {}): Promise<Engine> {
-    const tempDir = mkdtempSync(join(tmpdir(), 'gridgpu-'));
+    const tempDir = mkdtempSync(join(tmpdir(), 'keydiff-'));
     const instance = await DuckDBInstance.create(':memory:', {
       temp_directory: join(tempDir, 'spill'),
     });

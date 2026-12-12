@@ -58,7 +58,7 @@ describe('run help and version', () => {
   it('prints usage and the package version', async () => {
     const c = capture();
     expect(await run({ kind: 'help' }, c.io)).toBe(0);
-    expect(c.out[0]).toMatch(/^gridgpu: /);
+    expect(c.out[0]).toMatch(/^keydiff: /);
     const v = capture();
     expect(await run({ kind: 'version' }, v.io)).toBe(0);
     expect(v.out[0]).toMatch(/^\d+\.\d+\.\d+$/);

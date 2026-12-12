@@ -1,12 +1,12 @@
 {
-  "name": "gridgpu",
+  "name": "keydiff",
   "version": "0.1.0",
   "description": "Keyed diff and smooth browsing for CSV/Parquet/JSON tables with tens of millions of rows, in a local browser grid.",
   "license": "MIT",
   "author": "mturacode",
   "type": "module",
   "bin": {
-    "gridgpu": "dist/bin.js"
+    "keydiff": "dist/bin.js"
   },
   "files": [
     "dist",

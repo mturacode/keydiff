@@ -84,7 +84,7 @@ async function scrollRun(page, frames, stepPx) {
   return page.evaluate(
     ({ frames, stepPx }) =>
       new Promise((resolve) => {
-        const api = /** @type {any} */ (window).__gridgpu;
+        const api = /** @type {any} */ (window).__keydiff;
         /** @type {number[]} */
         const intervals = [];
         let last = performance.now();
@@ -109,7 +109,7 @@ async function scrollRun(page, frames, stepPx) {
 }
 
 before(async () => {
-  dir = mkdtempSync(join(tmpdir(), 'gridgpu-e2e-'));
+  dir = mkdtempSync(join(tmpdir(), 'keydiff-e2e-'));
   files = await makeDemo(dir, ROWS);
   browser = await chromium.launch({ channel: 'chrome', headless: true });
 });
@@ -139,7 +139,7 @@ test('diff page renders summary counts and a non-blank grid', async () => {
     assert.deepEqual(counts, { added: '1,000', removed: '1,004', changed: '7,374', unchanged: '991,622' });
 
     // Wait until the first page of rows has been fetched and drawn.
-    await page.waitForFunction(() => /** @type {any} */ (window).__gridgpu.stats()?.cachedPages > 0);
+    await page.waitForFunction(() => /** @type {any} */ (window).__keydiff.stats()?.cachedPages > 0);
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     const pixels = await canvasStats(page);
     console.log('canvas pixels:', pixels);
@@ -184,9 +184,9 @@ test('view page filters, rejects bad SQL and scrolls deep into 1M rows', async (
     await page.waitForFunction(() => document.getElementById('rows')?.textContent === '1,000,000 rows of 1,000,000');
 
     // Jump near the end (exercises the scaled scrollbar path: 22M px of content).
-    await page.evaluate(() => /** @type {any} */ (window).__gridgpu.scrollToRow(990_000));
+    await page.evaluate(() => /** @type {any} */ (window).__keydiff.scrollToRow(990_000));
     await page.waitForFunction(() => {
-      const s = /** @type {any} */ (window).__gridgpu.stats();
+      const s = /** @type {any} */ (window).__keydiff.stats();
       return s && s.cachedPages > 0 && s.virtualTop > 21_000_000;
     });
     const run = await scrollRun(page, 300, 220);

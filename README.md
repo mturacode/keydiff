@@ -1,12 +1,12 @@
-# gridgpu
+# keydiff
 
 Keyed diff and smooth browsing for CSV, Parquet and JSON tables with millions
 of rows, in a local browser grid. One command, no server to set up, no data
 leaves the machine.
 
 ```
-npx gridgpu diff old.parquet new.parquet --key order_id
-npx gridgpu data.parquet
+npx keydiff diff old.parquet new.parquet --key order_id
+npx keydiff data.parquet
 ```
 
 ## The diff, on generated data
@@ -18,7 +18,7 @@ ones, changes some amounts and statuses, sets some regions to NULL, and adds a
 
 ```
 $ node scripts/make-demo.mjs /tmp/demo 1000000
-$ npx gridgpu diff /tmp/demo/old.parquet /tmp/demo/new.parquet --key order_id
+$ npx keydiff diff /tmp/demo/old.parquet /tmp/demo/new.parquet --key order_id
 1000 added, 1004 removed, 7374 changed, 991622 unchanged; schema: +1 column(s) (107 ms)
 http://127.0.0.1:53817/#t=...
 ```
@@ -38,21 +38,21 @@ How it compares rows:
 - Columns present on only one side are reported as added or removed columns,
   not as cell changes. Columns whose type changed are reported as retyped and
   compared as DOUBLE when both sides are numeric, otherwise as text.
-- If either file has duplicate keys, gridgpu refuses to produce counts and
+- If either file has duplicate keys, keydiff refuses to produce counts and
   shows the duplicated key values instead. A keyed diff over non-unique keys
   gives numbers that look right and are not.
 
 ## Quickstart
 
 Requires Node 22 or newer. `@duckdb/node-api` ships binaries for macOS,
-Linux (glibc and musl) and Windows on x64 and arm64. gridgpu itself has been
+Linux (glibc and musl) and Windows on x64 and arm64. keydiff itself has been
 run on macOS arm64 and is set up to be tested on Linux x64 in CI; other
 platforms are untested.
 
 ```
-npx gridgpu data.parquet                         # browse one file
-npx gridgpu diff old.csv new.parquet -k id       # diff (formats may differ)
-npx gridgpu diff a.parquet b.parquet -k id --no-open --port 8080
+npx keydiff data.parquet                         # browse one file
+npx keydiff diff old.csv new.parquet -k id       # diff (formats may differ)
+npx keydiff diff a.parquet b.parquet -k id --no-open --port 8080
 ```
 
 Formats are chosen by extension: `.parquet .pq .csv .tsv .txt .json .jsonl
@@ -76,7 +76,7 @@ stats" shows min, max, null count and approximate distinct count per column.
 | 2 | error, including duplicate keys |
 
 ```
-npx gridgpu diff expected.parquet actual.parquet --key id --json > diff.json
+npx keydiff diff expected.parquet actual.parquet --key id --json > diff.json
 ```
 
 The JSON carries `counts` (`added`, `removed`, `changed`, `unchanged`),
@@ -107,7 +107,7 @@ CPU time of one grid draw was p50 0.5 ms, p95 1.3 to 1.5 ms, max 2.6 ms over
 about 300 draws while scrolling. Frame-to-frame time in that run was p50
 16.7 ms, which is the requestAnimationFrame interval of headless Chrome, not
 a measure of what a real display will show. The page exposes its own counters
-as `window.__gridgpu.stats()`; the footer shows draw p50 and p95 live.
+as `window.__keydiff.stats()`; the footer shows draw p50 and p95 live.
 
 ## How it works
 
@@ -128,7 +128,7 @@ browser: Canvas 2D grid ── LRU page cache (64 pages) ─────┘
 
 ## Security model
 
-gridgpu runs a local HTTP server, so it treats the browser as a hostile
+keydiff runs a local HTTP server, so it treats the browser as a hostile
 neighbour:
 
 - It binds to 127.0.0.1 only and checks the `Host` header (blocks DNS
@@ -154,7 +154,7 @@ neighbour:
   ([docs](https://duckdb.org/docs/1.5/core_extensions/ui)).
 - **Perspective** (FINOS) is a streaming pivot and charting component with a
   WebAssembly engine. It is a library to build on, with far more analytics
-  than gridgpu, and no table diff.
+  than keydiff, and no table diff.
 - **Tad** is a desktop viewer for CSV and Parquet, also on DuckDB, with
   pivoting. Desktop app, no diff.
 - **VisiData** is a terminal multitool for tabular data. Its `diff` join type
@@ -167,7 +167,7 @@ neighbour:
 - **data-diff** (Datafold) diffed tables across databases using checksums.
   It is archived and no longer maintained.
 
-gridgpu is narrower than all of these: two files, one key, show what changed,
+keydiff is narrower than all of these: two files, one key, show what changed,
 fast.
 
 ## Limitations
@@ -183,12 +183,6 @@ fast.
 - Cells are cut to 500 characters for display.
 - Future work: a browser-only mode (drag and drop files into DuckDB-WASM, no
   CLI at all).
-
-## On the name
-
-gridgpu draws with Canvas 2D. There is no GPU code path beyond whatever the
-browser does to composite a canvas. The name oversells, and something like
-`keydiff` or `tablediff` would describe the tool better.
 
 ## Development
 

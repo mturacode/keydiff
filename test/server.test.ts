@@ -40,7 +40,7 @@ describe('view server', () => {
   let srv: ServerHandle;
   let base: string;
   const api = async (path: string, token = srv.token): Promise<Response> =>
-    fetch(base + path, { headers: { 'X-Gridgpu-Token': token } });
+    fetch(base + path, { headers: { 'X-Keydiff-Token': token } });
 
   beforeAll(async () => {
     fx = await fixtureDir();
@@ -81,12 +81,12 @@ describe('view server', () => {
   });
 
   it('rejects foreign Host headers (DNS rebinding)', async () => {
-    const r = await rawGet(srv.port, '/api/meta', { Host: 'attacker.example', 'X-Gridgpu-Token': srv.token });
+    const r = await rawGet(srv.port, '/api/meta', { Host: 'attacker.example', 'X-Keydiff-Token': srv.token });
     expect(r.status).toBe(403);
   });
 
   it('rejects non-GET methods', async () => {
-    const res = await fetch(base + '/api/meta', { method: 'POST', headers: { 'X-Gridgpu-Token': srv.token } });
+    const res = await fetch(base + '/api/meta', { method: 'POST', headers: { 'X-Keydiff-Token': srv.token } });
     expect(res.status).toBe(405);
   });
 
@@ -125,7 +125,7 @@ describe('diff server', () => {
   let engine: Engine;
   let srv: ServerHandle;
   const api = async (path: string): Promise<unknown> =>
-    (await fetch(`http://127.0.0.1:${srv.port}${path}`, { headers: { 'X-Gridgpu-Token': srv.token } })).json();
+    (await fetch(`http://127.0.0.1:${srv.port}${path}`, { headers: { 'X-Keydiff-Token': srv.token } })).json();
 
   beforeAll(async () => {
     fx = await fixtureDir();

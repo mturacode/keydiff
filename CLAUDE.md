@@ -1,8 +1,8 @@
 # CLAUDE.md
 
-gridgpu: `npx gridgpu diff old.parquet new.parquet --key id` shows a keyed
+keydiff: `npx keydiff diff old.parquet new.parquet --key id` shows a keyed
 table diff (added, removed, changed rows, changed cells, per-column counts) in
-a local browser grid; `npx gridgpu file.parquet` browses one file. The diff is
+a local browser grid; `npx keydiff file.parquet` browses one file. The diff is
 the product, the viewer is the base.
 
 ## Commands

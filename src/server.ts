@@ -141,7 +141,7 @@ async function handle(app: App, token: string, port: number, req: IncomingMessag
     send(res, 404, { error: 'not found' });
     return;
   }
-  const given = req.headers['x-gridgpu-token'];
+  const given = req.headers['x-keydiff-token'];
   if (!tokenMatches(token, Array.isArray(given) ? given[0] : given)) {
     send(res, 401, { error: 'missing or wrong token; open the URL printed by the CLI' });
     return;

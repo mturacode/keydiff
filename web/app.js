@@ -31,7 +31,7 @@ function $(id) {
 async function api(path, params = {}) {
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') q.set(k, String(v));
-  const res = await fetch(`${path}${q.size ? `?${q}` : ''}`, { headers: { 'X-Gridgpu-Token': token } });
+  const res = await fetch(`${path}${q.size ? `?${q}` : ''}`, { headers: { 'X-Keydiff-Token': token } });
   const body = await res.json();
   if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`);
   return body;
@@ -314,7 +314,7 @@ async function startDiff(s) {
 
 async function main() {
   if (!token) {
-    showError('Missing access token. Open the exact URL printed by the gridgpu command.');
+    showError('Missing access token. Open the exact URL printed by the keydiff command.');
     return;
   }
   startPerfReadout();
@@ -330,7 +330,7 @@ async function main() {
 
 // Exposed for the e2e test and for anyone curious about real draw times.
 Object.assign(window, {
-  __gridgpu: {
+  __keydiff: {
     stats: () => (grid ? grid.stats() : null),
     scrollToRow: (/** @type {number} */ r) => grid?.scrollToRow(r),
     scrollBy: (/** @type {number} */ px) => grid?.scrollToVirtualTop(grid.virtualTop + px),

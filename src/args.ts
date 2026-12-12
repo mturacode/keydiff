@@ -10,12 +10,12 @@ export type Command =
   | { kind: 'view'; file: string; open: boolean; port: number }
   | { kind: 'diff'; oldFile: string; newFile: string; keys: string[]; json: boolean; open: boolean; port: number };
 
-export const USAGE = `gridgpu: browse and diff large CSV / Parquet / JSON tables in a local browser grid
+export const USAGE = `keydiff: browse and diff large CSV / Parquet / JSON tables in a local browser grid
 
 Usage:
-  gridgpu <file>                               open one file in the grid
-  gridgpu diff <old> <new> --key <col>[,<col>] keyed diff of two files
-  gridgpu diff <old> <new> --key id --json     print a JSON summary and exit
+  keydiff <file>                               open one file in the grid
+  keydiff diff <old> <new> --key <col>[,<col>] keyed diff of two files
+  keydiff diff <old> <new> --key id --json     print a JSON summary and exit
                                                (exit 0: no differences, 1: differences, 2: error)
 
 Options:
@@ -66,13 +66,13 @@ export function parseArgs(argv: string[]): Command {
     .filter((k) => k !== '');
 
   if (positionals[0] === 'diff') {
-    if (positionals.length !== 3) throw new ArgError('diff needs exactly two files: gridgpu diff <old> <new> --key <col>');
+    if (positionals.length !== 3) throw new ArgError('diff needs exactly two files: keydiff diff <old> <new> --key <col>');
     if (keys.length === 0) throw new ArgError('diff needs --key <col> (the column(s) that identify a row)');
     if (new Set(keys).size !== keys.length) throw new ArgError('duplicate column in --key');
     return { kind: 'diff', oldFile: positionals[1]!, newFile: positionals[2]!, keys, json: values.json === true, open, port };
   }
   if (positionals.length === 0) return { kind: 'help' };
-  if (positionals.length > 1) throw new ArgError('view takes one file; to compare two files use: gridgpu diff <old> <new> --key <col>');
+  if (positionals.length > 1) throw new ArgError('view takes one file; to compare two files use: keydiff diff <old> <new> --key <col>');
   if (keys.length > 0) throw new ArgError('--key only applies to diff');
   if (values.json) throw new ArgError('--json only applies to diff');
   return { kind: 'view', file: positionals[0]!, open, port };

@@ -12,7 +12,7 @@ export interface FixtureDir {
 }
 
 export async function fixtureDir(): Promise<FixtureDir> {
-  const dir = mkdtempSync(join(tmpdir(), 'gridgpu-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'keydiff-test-'));
   const inst = await DuckDBInstance.create(':memory:');
   const conn = await inst.connect();
   return {

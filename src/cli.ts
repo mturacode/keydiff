@@ -109,9 +109,9 @@ export async function main(): Promise<void> {
     process.exitCode = await run(parseArgs(process.argv.slice(2)), io);
   } catch (err) {
     const e = err as Error;
-    if (e instanceof ArgError) io.err(`gridgpu: ${e.message}\n\n${USAGE}`);
-    else if (e instanceof DiffError || e instanceof InputError) io.err(`gridgpu: ${e.message}`);
-    else io.err(`gridgpu: ${e.message}`);
+    if (e instanceof ArgError) io.err(`keydiff: ${e.message}\n\n${USAGE}`);
+    else if (e instanceof DiffError || e instanceof InputError) io.err(`keydiff: ${e.message}`);
+    else io.err(`keydiff: ${e.message}`);
     process.exitCode = EXIT_ERROR;
   }
 }
