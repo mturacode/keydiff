@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Keyed diff and smooth browsing for CSV/Parquet/JSON tables with tens of millions of rows, in a local browser grid.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mturacode/keydiff.git"
+  },
+  "homepage": "https://github.com/mturacode/keydiff#readme",
+  "bugs": {
+    "url": "https://github.com/mturacode/keydiff/issues"
+  },
   "author": "mturacode",
   "type": "module",
   "bin": {
