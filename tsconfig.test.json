@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "lib": ["ES2023", "DOM"],
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "web/**/*.js", "e2e/**/*.mjs", "vitest.config.ts", "vitest.scale.config.ts"]
+}
