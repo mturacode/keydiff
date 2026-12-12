@@ -1,6 +1,7 @@
+import { statSync } from 'node:fs';
 import type { Cell, Engine } from './engine.js';
 import { checkWhere, GuardError, verifyWithParser } from './guard.js';
-import { isNestedType, quoteIdent, readExpression, type FileFormat } from './sql.js';
+import { InputError, isNestedType, quoteIdent, readExpression, type FileFormat } from './sql.js';
 
 export interface ColumnInfo {
   name: string;
@@ -59,6 +60,13 @@ export class TableSource {
 
   static async open(engine: Engine, path: string, view: string): Promise<TableSource> {
     const { absPath, format, sql } = readExpression(path);
+    let isFile = false;
+    try {
+      isFile = statSync(absPath).isFile();
+    } catch {
+      throw new InputError(`file not found: ${absPath}`);
+    }
+    if (!isFile) throw new InputError(`not a regular file: ${absPath}`);
     const v = quoteIdent(view);
     if (format === 'parquet') {
       await engine.exec(

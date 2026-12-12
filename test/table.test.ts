@@ -1,6 +1,8 @@
+import { mkdirSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Engine } from '../src/engine.js';
 import { GuardError } from '../src/guard.js';
+import { InputError } from '../src/sql.js';
 import { clampWindow, MAX_PAGE, TableSource } from '../src/table.js';
 import { fixtureDir, type FixtureDir } from './helpers.js';
 
@@ -96,5 +98,19 @@ describe.each(['t.parquet', 't.csv', 't.json'])('TableSource over %s', (file) =>
     expect(byName.id?.distinctApprox).toBeGreaterThan(950);
     expect(byName.id?.distinctApprox).toBeLessThan(1050);
     expect(byName.day?.min).toBe('2024-01-01');
+  });
+});
+
+describe('TableSource.open errors', () => {
+  it('reports missing files and directories as input errors', async () => {
+    const engine = await Engine.create();
+    try {
+      await expect(TableSource.open(engine, fx.path('missing.parquet'), 'data')).rejects.toThrow(InputError);
+      await expect(TableSource.open(engine, fx.path('missing.parquet'), 'data')).rejects.toThrow(/file not found/);
+      mkdirSync(fx.path('dir.parquet'));
+      await expect(TableSource.open(engine, fx.path('dir.parquet'), 'data')).rejects.toThrow(/not a regular file/);
+    } finally {
+      engine.close();
+    }
   });
 });
