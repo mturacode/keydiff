@@ -5,8 +5,8 @@ of rows, in a local browser grid. One command, no server to set up, no data
 leaves the machine.
 
 ```
-npx keydiff diff old.parquet new.parquet --key order_id
-npx keydiff data.parquet
+npx @mturac/keydiff diff old.parquet new.parquet --key order_id
+npx @mturac/keydiff data.parquet
 ```
 
 ## The diff, on generated data
@@ -18,7 +18,7 @@ ones, changes some amounts and statuses, sets some regions to NULL, and adds a
 
 ```
 $ node scripts/make-demo.mjs /tmp/demo 1000000
-$ npx keydiff diff /tmp/demo/old.parquet /tmp/demo/new.parquet --key order_id
+$ npx @mturac/keydiff diff /tmp/demo/old.parquet /tmp/demo/new.parquet --key order_id
 1000 added, 1004 removed, 7374 changed, 991622 unchanged; schema: +1 column(s) (107 ms)
 http://127.0.0.1:53817/#t=...
 ```
@@ -47,12 +47,14 @@ How it compares rows:
 Requires Node 22 or newer. `@duckdb/node-api` ships binaries for macOS,
 Linux (glibc and musl) and Windows on x64 and arm64. keydiff itself has been
 run on macOS arm64 and is set up to be tested on Linux x64 in CI; other
-platforms are untested.
+platforms are untested. The npm package is scoped (`@mturac/keydiff`)
+because npm refuses the bare name `keydiff` as too similar to `key-diff`;
+`npm install -g @mturac/keydiff` installs the `keydiff` command.
 
 ```
-npx keydiff data.parquet                         # browse one file
-npx keydiff diff old.csv new.parquet -k id       # diff (formats may differ)
-npx keydiff diff a.parquet b.parquet -k id --no-open --port 8080
+npx @mturac/keydiff data.parquet                         # browse one file
+npx @mturac/keydiff diff old.csv new.parquet -k id       # diff (formats may differ)
+npx @mturac/keydiff diff a.parquet b.parquet -k id --no-open --port 8080
 ```
 
 Formats are chosen by extension: `.parquet .pq .csv .tsv .txt .json .jsonl
@@ -76,7 +78,7 @@ stats" shows min, max, null count and approximate distinct count per column.
 | 2 | error, including duplicate keys |
 
 ```
-npx keydiff diff expected.parquet actual.parquet --key id --json > diff.json
+npx @mturac/keydiff diff expected.parquet actual.parquet --key id --json > diff.json
 ```
 
 The JSON carries `counts` (`added`, `removed`, `changed`, `unchanged`),
