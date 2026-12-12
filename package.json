@@ -6,7 +6,7 @@
   "author": "mturacode",
   "type": "module",
   "bin": {
-    "gridgpu": "dist/cli.js"
+    "gridgpu": "dist/bin.js"
   },
   "files": [
     "dist",
@@ -23,7 +23,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run",
     "test:scale": "vitest run --config vitest.scale.config.ts",
-    "e2e": "pnpm build && node --test e2e/",
+    "e2e": "pnpm build && node --test e2e/*.test.mjs",
     "prepublishOnly": "pnpm build"
   },
   "keywords": [
